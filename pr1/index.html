@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кошик — картка товару (ПР 1)</title>
+  <meta name="description" content="UI-компонент «Картка товару в кошику»: семантична верстка, дизайн-токени, доступність">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <h1 class="page__title">Кошик</h1>
+    <p class="page__hint">Потягніть правий нижній кут рамки, щоб змінити ширину контейнера: картка «гумова».</p>
+
+    <section class="cart" aria-label="Товари в кошику">
+      <ul class="cart__list">
+        <li>
+          <article class="cart-item" aria-labelledby="item-1-title" data-price="649">
+            <img class="cart-item__img" src="media/mouse.svg" alt="Бездротова миша графітового кольору" width="96" height="96">
+            <div class="cart-item__info">
+              <h2 class="cart-item__title" id="item-1-title">Бездротова миша, графіт</h2>
+              <p class="cart-item__price">Ціна: <data value="649">649 ₴</data></p>
+            </div>
+            <div class="cart-item__qty" role="group" aria-label="Кількість товару">
+              <button type="button" class="qty-btn" data-action="dec" aria-disabled="true" aria-label="Зменшити кількість">−</button>
+              <output class="qty-value" aria-live="polite">1</output>
+              <button type="button" class="qty-btn" data-action="inc" aria-label="Збільшити кількість">+</button>
+            </div>
+            <p class="cart-item__total">Сума: <output class="item-total">649 ₴</output></p>
+            <button type="button" class="icon-btn" data-action="remove" aria-label="Видалити «Бездротова миша, графіт» з кошика">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+                <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <div class="cart-item__confirm" hidden>
+              <p class="cart-item__question">Видалити товар з кошика?</p>
+              <div class="cart-item__actions">
+                <button type="button" class="btn btn--accent" data-action="confirm">Так, видалити</button>
+                <button type="button" class="btn" data-action="cancel">Скасувати</button>
+              </div>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="cart-item" aria-labelledby="item-2-title" data-price="1199">
+            <img class="cart-item__img" src="media/hub.svg" alt="USB-C хаб з шістьма портами" width="96" height="96">
+            <div class="cart-item__info">
+              <h2 class="cart-item__title" id="item-2-title">USB-C хаб 6-в-1</h2>
+              <p class="cart-item__price">Ціна: <data value="1199">1 199 ₴</data></p>
+            </div>
+            <div class="cart-item__qty" role="group" aria-label="Кількість товару">
+              <button type="button" class="qty-btn" data-action="dec" aria-disabled="true" aria-label="Зменшити кількість">−</button>
+              <output class="qty-value" aria-live="polite">1</output>
+              <button type="button" class="qty-btn" data-action="inc" aria-label="Збільшити кількість">+</button>
+            </div>
+            <p class="cart-item__total">Сума: <output class="item-total">1 199 ₴</output></p>
+            <button type="button" class="icon-btn" data-action="remove" aria-label="Видалити «USB-C хаб 6-в-1» з кошика">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+                <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <div class="cart-item__confirm" hidden>
+              <p class="cart-item__question">Видалити товар з кошика?</p>
+              <div class="cart-item__actions">
+                <button type="button" class="btn btn--accent" data-action="confirm">Так, видалити</button>
+                <button type="button" class="btn" data-action="cancel">Скасувати</button>
+              </div>
+            </div>
+          </article>
+        </li>
+      </ul>
+      <p class="cart__summary">Разом до сплати: <output id="cart-total">1 848 ₴</output></p>
+      <p class="cart__status" role="status" tabindex="-1"></p>
+    </section>
+  </main>
+</body>
+</html>

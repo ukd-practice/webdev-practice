@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Стани компонента — ПР 1</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+<style>.demo{margin:0 0 28px}.demo__label{font-size:15px;margin:0 0 8px}.demo__box{outline:1px dashed #9CA3AF;padding:4px}</style>
+</head>
+<body><main class="page" style="max-width:none">
+<h1 class="page__title">Картка товару: стани та ширини</h1>
+<p class="page__hint">Сторінка лише для скріншотів: стани :hover/:focus-visible показано класами .is-hover/.is-focus з тими самими CSS-правилами.</p>
+<section class="demo"><h2 class="demo__label">1. Default (контейнер 720px)</h2><div class="demo__box" style="width:720px"><article class="cart-item" aria-labelledby="s1-title" data-price="649">
+            <img class="cart-item__img" src="media/mouse.svg" alt="Бездротова миша графітового кольору" width="96" height="96">
+            <div class="cart-item__info">
+              <h2 class="cart-item__title" id="s1-title">Бездротова миша, графіт</h2>
+              <p class="cart-item__price">Ціна: <data value="649">649 ₴</data></p>
+            </div>
+            <div class="cart-item__qty" role="group" aria-label="Кількість товару">
+              <button type="button" class="qty-btn" data-action="dec" aria-disabled="true" aria-label="Зменшити кількість">−</button>
+              <output class="qty-value" aria-live="polite">1</output>
+              <button type="button" class="qty-btn" data-action="inc" aria-label="Збільшити кількість">+</button>
+            </div>
+            <p class="cart-item__total">Сума: <output class="item-total">649 ₴</output></p>
+            <button type="button" class="icon-btn" data-action="remove" aria-label="Видалити «Бездротова миша, графіт» з кошика">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+                <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <div class="cart-item__confirm" hidden>
+              <p class="cart-item__question">Видалити товар з кошика?</p>
+              <div class="cart-item__actions">
+                <button type="button" class="btn btn--accent" data-action="confirm">Так, видалити</button>
+                <button type="button" class="btn" data-action="cancel">Скасувати</button>
+              </div>
+            </div>
+          </article></div></section>
+<section class="demo"><h2 class="demo__label">2. Hover: картка + кнопка «+» (примусово класом .is-hover)</h2><div class="demo__box" style="width:720px"><article class="cart-item is-hover" aria-labelledby="s2-title" data-price="649">
+            <img class="cart-item__img" src="media/mouse.svg" alt="Бездротова миша графітового кольору" width="96" height="96">
+            <div class="cart-item__info">
+              <h2 class="cart-item__title" id="s2-title">Бездротова миша, графіт</h2>
+              <p class="cart-item__price">Ціна: <data value="649">649 ₴</data></p>
+            </div>
+            <div class="cart-item__qty" role="group" aria-label="Кількість товару">
+              <button type="button" class="qty-btn" data-action="dec" aria-disabled="false" aria-label="Зменшити кількість">−</button>
+              <output class="qty-value" aria-live="polite">2</output>
+              <button type="button" class="qty-btn is-hover" data-action="inc" aria-label="Збільшити кількість">+</button>
+            </div>
+            <p class="cart-item__total">Сума: <output class="item-total">1 298 ₴</output></p>
+            <button type="button" class="icon-btn" data-action="remove" aria-label="Видалити «Бездротова миша, графіт» з кошика">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+                <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <div class="cart-item__confirm" hidden>
+              <p class="cart-item__question">Видалити товар з кошика?</p>
+              <div class="cart-item__actions">
+                <button type="button" class="btn btn--accent" data-action="confirm">Так, видалити</button>
+                <button type="button" class="btn" data-action="cancel">Скасувати</button>
+              </div>
+            </div>
+          </article></div></section>
+<section class="demo"><h2 class="demo__label">3. Focus-visible: кнопка «Видалити» (клас .is-focus = те саме правило, що :focus-visible)</h2><div class="demo__box" style="width:720px"><article class="cart-item" aria-labelledby="s3-title" data-price="649">
+            <img class="cart-item__img" src="media/mouse.svg" alt="Бездротова миша графітового кольору" width="96" height="96">
+            <div class="cart-item__info">
+              <h2 class="cart-item__title" id="s3-title">Бездротова миша, графіт</h2>
+              <p class="cart-item__price">Ціна: <data value="649">649 ₴</data></p>
+            </div>
+            <div class="cart-item__qty" role="group" aria-label="Кількість товару">
+              <button type="button" class="qty-btn" data-action="dec" aria-disabled="true" aria-label="Зменшити кількість">−</button>
+              <output class="qty-value" aria-live="polite">1</output>
+              <button type="button" class="qty-btn" data-action="inc" aria-label="Збільшити кількість">+</button>
+            </div>
+            <p class="cart-item__total">Сума: <output class="item-total">649 ₴</output></p>
+            <button type="button" class="icon-btn is-focus" data-action="remove" aria-label="Видалити «Бездротова миша, графіт» з кошика">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+                <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <div class="cart-item__confirm" hidden>
+              <p class="cart-item__question">Видалити товар з кошика?</p>
+              <div class="cart-item__actions">
+                <button type="button" class="btn btn--accent" data-action="confirm">Так, видалити</button>
+                <button type="button" class="btn" data-action="cancel">Скасувати</button>
+              </div>
+            </div>
+          </article></div></section>
+<section class="demo"><h2 class="demo__label">4. Стан підтвердження видалення (після кліку на кошик), фокус на «Скасувати»</h2><div class="demo__box" style="width:720px"><article class="cart-item is-confirm" aria-labelledby="s4-title" data-price="649">
+            <img class="cart-item__img" src="media/mouse.svg" alt="Бездротова миша графітового кольору" width="96" height="96">
+            <div class="cart-item__info">
+              <h2 class="cart-item__title" id="s4-title">Бездротова миша, графіт</h2>
+              <p class="cart-item__price">Ціна: <data value="649">649 ₴</data></p>
+            </div>
+            <div class="cart-item__qty" role="group" aria-label="Кількість товару">
+              <button type="button" class="qty-btn" data-action="dec" aria-disabled="true" aria-label="Зменшити кількість">−</button>
+              <output class="qty-value" aria-live="polite">1</output>
+              <button type="button" class="qty-btn" data-action="inc" aria-label="Збільшити кількість">+</button>
+            </div>
+            <p class="cart-item__total">Сума: <output class="item-total">649 ₴</output></p>
+            <button type="button" class="icon-btn" data-action="remove" aria-label="Видалити «Бездротова миша, графіт» з кошика">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+                <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <div class="cart-item__confirm">
+              <p class="cart-item__question">Видалити товар з кошика?</p>
+              <div class="cart-item__actions">
+                <button type="button" class="btn btn--accent" data-action="confirm">Так, видалити</button>
+                <button type="button" class="btn is-focus" data-action="cancel">Скасувати</button>
+              </div>
+            </div>
+          </article></div></section>
+<section class="demo"><h2 class="demo__label">5. Контейнер 480px — блоки переносяться (flex-wrap)</h2><div class="demo__box" style="width:480px"><article class="cart-item" aria-labelledby="s5-title" data-price="649">
+            <img class="cart-item__img" src="media/mouse.svg" alt="Бездротова миша графітового кольору" width="96" height="96">
+            <div class="cart-item__info">
+              <h2 class="cart-item__title" id="s5-title">Бездротова миша, графіт</h2>
+              <p class="cart-item__price">Ціна: <data value="649">649 ₴</data></p>
+            </div>
+            <div class="cart-item__qty" role="group" aria-label="Кількість товару">
+              <button type="button" class="qty-btn" data-action="dec" aria-disabled="false" aria-label="Зменшити кількість">−</button>
+              <output class="qty-value" aria-live="polite">3</output>
+              <button type="button" class="qty-btn" data-action="inc" aria-label="Збільшити кількість">+</button>
+            </div>
+            <p class="cart-item__total">Сума: <output class="item-total">1 947 ₴</output></p>
+            <button type="button" class="icon-btn" data-action="remove" aria-label="Видалити «Бездротова миша, графіт» з кошика">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+                <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <div class="cart-item__confirm" hidden>
+              <p class="cart-item__question">Видалити товар з кошика?</p>
+              <div class="cart-item__actions">
+                <button type="button" class="btn btn--accent" data-action="confirm">Так, видалити</button>
+                <button type="button" class="btn" data-action="cancel">Скасувати</button>
+              </div>
+            </div>
+          </article></div></section>
+<section class="demo"><h2 class="demo__label">6. Контейнер 320px — мобільна ширина</h2><div class="demo__box" style="width:320px"><article class="cart-item" aria-labelledby="s6-title" data-price="649">
+            <img class="cart-item__img" src="media/mouse.svg" alt="Бездротова миша графітового кольору" width="96" height="96">
+            <div class="cart-item__info">
+              <h2 class="cart-item__title" id="s6-title">Бездротова миша, графіт</h2>
+              <p class="cart-item__price">Ціна: <data value="649">649 ₴</data></p>
+            </div>
+            <div class="cart-item__qty" role="group" aria-label="Кількість товару">
+              <button type="button" class="qty-btn" data-action="dec" aria-disabled="true" aria-label="Зменшити кількість">−</button>
+              <output class="qty-value" aria-live="polite">1</output>
+              <button type="button" class="qty-btn" data-action="inc" aria-label="Збільшити кількість">+</button>
+            </div>
+            <p class="cart-item__total">Сума: <output class="item-total">649 ₴</output></p>
+            <button type="button" class="icon-btn" data-action="remove" aria-label="Видалити «Бездротова миша, графіт» з кошика">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+                <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <div class="cart-item__confirm" hidden>
+              <p class="cart-item__question">Видалити товар з кошика?</p>
+              <div class="cart-item__actions">
+                <button type="button" class="btn btn--accent" data-action="confirm">Так, видалити</button>
+                <button type="button" class="btn" data-action="cancel">Скасувати</button>
+              </div>
+            </div>
+          </article></div></section>
+</main></body></html>

@@ -1,0 +1,243 @@
+/* ПР 1. Картка товару в кошику (Cart Item Card) */
+
+/* Дизайн-токени: ті самі значення, що й Local Styles / Variables у Figma */
+:root {
+  --bg: #F3F4F6;        /* Background */
+  --surface: #FFFFFF;   /* Surface */
+  --text: #1F2937;      /* Text */
+  --accent: #1D4ED8;    /* Accent */
+
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --title-size: 18px;   /* Text style «Title»: Inter Semi Bold 18/24 */
+  --title-lh: 24px;
+  --body-size: 16px;    /* Text style «Body»: Inter Regular 16/24 */
+  --body-lh: 24px;
+
+  --radius: 12px;
+  --gap: 16px;
+  --pad: 16px;
+  --border: 1px solid #D1D5DB;   /* розділювач (не текст) */
+  --speed: 0.2s;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 var(--body-size) / var(--body-lh) var(--font);
+}
+
+.page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 32px 16px;
+}
+
+.page__title { margin: 0 0 8px; font-size: 28px; line-height: 36px; font-weight: 600; }
+.page__hint { margin: 0 0 16px; }
+
+/* Контейнер, ширину якого можна змінювати мишкою (для демонстрації «гумовості») */
+.cart {
+  resize: horizontal;
+  overflow: auto;
+  min-width: 280px;
+  max-width: 100%;
+  padding: 8px;
+  border: 2px dashed #9CA3AF;
+  border-radius: var(--radius);
+}
+
+.cart__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cart__summary {
+  margin: 16px 8px 0;
+  font-size: var(--title-size);
+  line-height: var(--title-lh);
+  font-weight: 600;
+  text-align: right;
+}
+.cart__status { margin: 8px; min-height: var(--body-lh); }
+
+/* ---------- Компонент ---------- */
+.cart-item {
+  display: flex;
+  flex-wrap: wrap;               /* на вузькій ширині блоки переносяться */
+  align-items: center;
+  gap: var(--gap);
+  width: 100%;                   /* тягнеться за контейнером */
+  padding: var(--pad);
+  background: var(--surface);
+  border: var(--border);
+  border-radius: var(--radius);
+  transition: border-color var(--speed), box-shadow var(--speed);
+}
+
+.cart-item:hover,
+.cart-item.is-hover {
+  border-color: var(--accent);
+  box-shadow: 0 4px 12px rgb(31 41 55 / 0.12);
+}
+
+.cart-item.is-confirm { border-color: var(--accent); }
+
+.cart-item__img {
+  flex: 0 0 auto;
+  width: 72px;
+  height: 72px;
+  border-radius: 8px;
+}
+
+.cart-item__info {
+  flex: 1 1 160px;               /* займає вільне місце, але не менше 160px */
+  min-width: 0;
+}
+
+.cart-item__title {
+  margin: 0;
+  font-size: var(--title-size);
+  line-height: var(--title-lh);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.cart-item__price,
+.cart-item__total,
+.cart-item__question { margin: 0; }
+
+.cart-item__total {
+  flex: 0 0 auto;
+  min-width: 140px;
+  font-size: var(--title-size);   /* стиль Title */
+  line-height: var(--title-lh);
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* Лічильник кількості */
+.cart-item__qty {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.qty-value {
+  min-width: 24px;
+  text-align: center;
+  font-size: var(--title-size);   /* стиль Title */
+  line-height: var(--title-lh);
+  font-weight: 600;
+}
+
+/* Спільне для всіх кнопок */
+.qty-btn,
+.icon-btn,
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: inherit;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: background-color var(--speed), color var(--speed), border-color var(--speed);
+}
+
+.qty-btn,
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: var(--surface);
+  color: var(--accent);
+  border: 2px solid var(--accent);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.icon-btn { margin-left: auto; }
+
+.qty-btn:not([aria-disabled="true"]):hover,
+.qty-btn.is-hover,
+.icon-btn:hover,
+.icon-btn.is-hover {
+  background: var(--accent);
+  color: var(--surface);
+}
+
+.qty-btn[aria-disabled="true"] {
+  cursor: not-allowed;
+  color: var(--text);
+  border-color: #9CA3AF;
+  background: var(--bg);
+}
+
+/* Чіткий фокус для клавіатури (Tab) */
+.qty-btn:focus-visible,
+.qty-btn.is-focus,
+.icon-btn:focus-visible,
+.icon-btn.is-focus,
+.btn:focus-visible,
+.btn.is-focus {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Стан «підтвердження видалення» */
+.cart-item__confirm {
+  flex: 1 1 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: var(--border);
+}
+.cart-item__confirm[hidden] { display: none; }
+
+.cart-item__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btn {
+  min-height: 40px;
+  padding: 8px 16px;
+  background: var(--surface);
+  color: var(--text);
+  border: 2px solid var(--text);
+  font-weight: 400;               /* стиль Body */
+}
+
+.btn:hover,
+.btn.is-hover {
+  background: var(--text);
+  color: var(--surface);
+}
+
+.btn--accent {
+  background: var(--accent);
+  color: var(--surface);
+  border-color: var(--accent);
+}
+
+.btn--accent:hover,
+.btn--accent.is-hover {
+  background: var(--text);
+  border-color: var(--text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

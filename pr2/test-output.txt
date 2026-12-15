@@ -1,0 +1,20 @@
+елементів введення / з <label for>             10 / 10
+form має novalidate?                           false
+кнопка відправки type                          submit
+порожня форма: checkValidity()                 false
+невалідні поля                                 full-name, email, phone, position, section, agree
+requestSubmit() порожньої -> submit подій      0
+ім'я                                           "Ivan123" -> valid=false patternMismatch
+ім'я                                           "Ольга О'Ніл-Петренко" -> valid=true
+email                                          "olena@" -> valid=false typeMismatch
+email                                          "olena@example.com" -> valid=true
+телефон                                        "0671234567" -> valid=false patternMismatch
+телефон                                        "+380671234567" -> valid=true
+секція порожня                                 "" -> valid=false valueMissing
+чекбокс згоди не відмічено -> valid            false
+форма без згоди                                false
+форма заповнена: checkValidity()               true
+requestSubmit() -> submit подій                1
+повідомлення                                   Дякуємо, Ольга О'Ніл-Петренко! Вас зареєстровано на секцію «QA і автотестування». Квиток надіслано на olena@example.com.
+форму очищено                                  true
+файл 3 МБ -> customError                       true «Файл завеликий: максимум 2 МБ.»

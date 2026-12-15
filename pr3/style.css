@@ -1,0 +1,206 @@
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #1e1b4b;
+  --muted: #4b5563;
+  --accent: #4f46e5;
+  --accent-dark: #3730a3;
+  --border: #e0e7ff;
+  --radius: 16px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+img, video { max-width: 100%; height: auto; display: block; }
+
+/* ---------- Grid-каркас сторінки ---------- */
+.page {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  grid-template-rows: auto auto 1fr auto;
+  grid-template-areas:
+    "header  header"
+    "hero    hero"
+    "sidebar main"
+    "footer  footer";
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px;
+}
+.header  { grid-area: header; }
+.hero    { grid-area: hero; }
+.sidebar { grid-area: sidebar; }
+.main    { grid-area: main; }
+.footer  { grid-area: footer; }
+
+/* ---------- Header ---------- */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--accent);
+  text-decoration: none;
+}
+.nav { display: flex; gap: 20px; }
+.nav a {
+  color: var(--text);
+  text-decoration: none;
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+  transition: border-color .25s ease, color .25s ease;
+}
+.nav a:hover { color: var(--accent); border-color: var(--accent); }
+
+/* ---------- Hero: вкладена сітка ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 32px;
+  padding: 32px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  animation: fade-in .8s ease-out backwards;
+}
+.hero h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); margin: 0 0 16px; line-height: 1.15; }
+.hero p { color: var(--muted); font-size: 1.1rem; }
+.hero__media img { border-radius: 12px; }
+
+/* ---------- Кнопки ---------- */
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  border: 2px solid var(--accent);
+  transition: background-color .25s ease, transform .25s ease;
+}
+.btn:hover { background: var(--accent-dark); transform: scale(1.05); }
+.btn--outline { background: transparent; color: var(--accent); }
+.btn--outline:hover { background: var(--accent); color: #fff; }
+.btn--pulse { animation: pulse 2s ease-in-out infinite; }
+.btn:focus-visible, .nav a:focus-visible, .logo:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 3px;
+}
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+  align-self: start;
+  position: sticky;
+  top: 16px;
+  padding: 24px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+.sidebar ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.sidebar strong { display: block; font-size: 1.5rem; color: var(--accent); }
+
+/* ---------- Main ---------- */
+.main { display: grid; gap: 48px; }
+.main h2 { margin-top: 0; }
+
+.features__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+.card {
+  padding: 24px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  color: var(--accent);
+  transition: transform .3s ease, box-shadow .3s ease;
+  animation: fade-in .8s ease-out backwards;
+}
+.card:nth-child(2) { animation-delay: .15s; }
+.card:nth-child(3) { animation-delay: .3s; }
+.card:hover { transform: translateY(-6px); box-shadow: 0 12px 24px rgba(79, 70, 229, .15); }
+.card h3 { color: var(--text); }
+.card p { color: var(--muted); }
+
+.video video { width: 100%; border-radius: var(--radius); }
+
+/* ---------- Тарифи: сітка 3 колонки ---------- */
+.pricing__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.plan {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: transform .3s ease;
+}
+.plan:hover { transform: translateY(-4px); }
+.plan--accent { border: 2px solid var(--accent); }
+.plan__price { font-size: 2rem; font-weight: 700; margin: 0 0 12px; }
+.plan__price span { font-size: 1rem; color: var(--muted); }
+.plan ul { padding-left: 20px; color: var(--muted); }
+.plan .btn { text-align: center; }
+
+.compare { width: 100%; border-collapse: collapse; background: var(--surface); }
+.compare caption { text-align: left; font-weight: 700; padding-bottom: 8px; }
+.compare th, .compare td { padding: 10px 12px; border: 1px solid var(--border); text-align: center; }
+.compare th[scope="row"] { text-align: left; }
+.compare thead { background: var(--accent); color: #fff; }
+
+.footer { text-align: center; color: var(--muted); padding: 24px 0; border-top: 1px solid var(--border); }
+
+/* ---------- Анімації ---------- */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, .5); }
+  50%      { box-shadow: 0 0 0 12px rgba(79, 70, 229, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ---------- Адаптивність ---------- */
+@media (max-width: 900px) {
+  .page {
+    grid-template-columns: 1fr;
+    grid-template-areas: "header" "hero" "sidebar" "main" "footer";
+  }
+  .hero { grid-template-columns: 1fr; }
+  .sidebar { position: static; }
+  .pricing__grid { grid-template-columns: 1fr; }
+}
+
+/* вузькі екрани (≤ 600px): нічого не виходить за ширину */
+.main, .sidebar, .hero__text { min-width: 0; }
+@media (max-width: 600px) {
+  .compare th, .compare td { padding: 6px 4px; font-size: .8rem; }
+  .hero { padding: 20px; }
+}

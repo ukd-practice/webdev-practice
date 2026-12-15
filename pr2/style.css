@@ -1,0 +1,322 @@
+/* ПР 2. Форма реєстрації на IT-конференцію: Flexbox + нативна валідація */
+
+/* Дизайн-токени (ті самі значення — у Variables файлу Figma) */
+:root {
+  --bg: #F8FAFC;          /* фон сторінки */
+  --surface: #FFFFFF;     /* фон форми та полів */
+  --text: #0F172A;        /* основний текст */
+  --muted: #475569;       /* підказки */
+  --accent: #6D28D9;      /* акцент: рамка фокусу, кнопка */
+  --accent-dark: #4C1D95; /* кнопка при :hover */
+  --error: #B91C1C;       /* рамка та текст помилки */
+  --success: #15803D;     /* рамка коректного поля */
+  --border: #64748B;      /* рамка поля в стані Default */
+
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius: 8px;
+  --gap: 16px;
+  --speed: 0.15s;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 16px / 1.5 var(--font);
+}
+
+img,
+svg { display: block; max-width: 100%; }
+
+a { color: var(--accent); }
+
+.icon { flex: 0 0 auto; }
+
+/* ---------- Шапка ---------- */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px;
+  background: var(--surface);
+  border-bottom: 1px solid #E2E8F0;
+}
+.header__logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* ---------- Каркас: медіа-колонка + форма ---------- */
+.layout {
+  display: flex;
+  flex-wrap: wrap;               /* на вузькому екрані колонки стають одна під одною */
+  align-items: flex-start;
+  justify-content: center;
+  gap: 32px;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+.event {
+  flex: 1 1 320px;               /* росте, але не вужча за 320px */
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+.register {
+  flex: 2 1 480px;               /* форма вдвічі «жадібніша» за медіа-колонку */
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+}
+
+/* ---------- Медіа ---------- */
+.event__media { margin: 0; }
+.event__media img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.event__media figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.event__title,
+.register__title { margin: 0; line-height: 1.25; }
+.event__title { font-size: 20px; }
+.register__title { font-size: 28px; font-weight: 600; }
+.register__note { margin: 4px 0 20px; color: var(--muted); }
+
+.event__facts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.event__facts li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.event__facts .icon { color: var(--accent); }
+
+.schedule {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  font-size: 15px;
+}
+.schedule caption {
+  text-align: left;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.schedule th,
+.schedule td {
+  padding: 6px 10px;
+  border-bottom: 1px solid #E2E8F0;
+  text-align: left;
+}
+.schedule thead th { color: var(--muted); font-weight: 600; }
+
+/* ---------- Форма ---------- */
+.form {
+  display: flex;
+  flex-direction: column;        /* вертикальний стек полів */
+  gap: 20px;
+}
+
+.form__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap);
+}
+.form__row > .field { flex: 1 1 220px; }
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.field--group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.field__label {
+  font-weight: 600;
+  padding: 0;
+}
+.req { color: var(--error); }
+
+.field__input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color var(--speed), box-shadow var(--speed);
+}
+textarea.field__input { resize: vertical; }
+.field__input--file { padding: 8px; }
+
+.field__input::placeholder { color: #64748B; }
+
+.field__hint,
+.field__error {
+  margin: 0;
+  font-size: 14px;
+}
+.field__hint { color: var(--muted); }
+.field__error {
+  display: none;
+  color: var(--error);
+  font-weight: 600;
+}
+
+/* Стан Error: показується лише після взаємодії користувача, а не одразу при завантаженні */
+.field__input:user-invalid,
+.field__input.is-error {
+  border-color: var(--error);
+}
+/* запасний варіант для старих браузерів: заповнене, але некоректне поле */
+.field__input:where([placeholder]:not(:placeholder-shown):invalid) {
+  border-color: var(--error);
+}
+
+.field:has(.field__input:user-invalid) .field__error,
+.field.is-error .field__error { display: block; }
+.field:has(.field__input:user-invalid) .field__hint,
+.field.is-error .field__hint { display: none; }
+
+/* Стан Valid: заповнене й коректне поле */
+.field__input:where([placeholder]:not(:placeholder-shown):valid),
+.field__input.is-valid {
+  border-color: var(--success);
+}
+
+/* Стан Focus: чіткий контур для клавіатури (стоїть після Error/Valid, щоб мати пріоритет під час введення) */
+.field__input:focus-visible,
+.field__input.is-focus {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+  border-color: var(--accent);
+}
+
+/* ---------- Радіо та чекбокс ---------- */
+.choice-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+.choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.choice input {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  accent-color: var(--accent);
+}
+.choice input:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.choice--agree input:user-invalid + label { color: var(--error); }
+
+/* ---------- Кнопки дій: горизонтальний рядок ---------- */
+.form__actions {
+  display: flex;
+  justify-content: flex-end;     /* притиснуті праворуч */
+  align-items: center;
+  gap: 12px;
+  padding-top: 8px;
+}
+
+.btn {
+  min-height: 48px;
+  padding: 12px 24px;
+  font: 600 16px / 1.5 var(--font);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background-color var(--speed), color var(--speed);
+}
+.btn--primary {
+  background: var(--accent);
+  color: var(--surface);
+  border: 2px solid var(--accent);
+}
+.btn--primary:hover,
+.btn--primary.is-hover {
+  background: var(--accent-dark);
+  border-color: var(--accent-dark);
+}
+.btn--ghost {
+  background: var(--surface);
+  color: var(--text);
+  border: 2px solid var(--border);
+}
+.btn--ghost:hover,
+.btn--ghost.is-hover { background: #F1F5F9; }
+.btn:focus-visible,
+.btn.is-focus {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.success {
+  margin: 20px 0 0;
+  padding: 16px;
+  border: 2px solid var(--success);
+  border-radius: var(--radius);
+  background: #F0FDF4;
+  color: var(--text);
+}
+
+.footer {
+  padding: 16px 24px 32px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ---------- Мобільні екрани ---------- */
+@media (max-width: 600px) {
+  .layout { padding: 16px 12px; gap: 20px; }
+  .register { padding: 16px; order: -1; }   /* форма — першою */
+  .register__title { font-size: 24px; }
+  .form__actions {
+    flex-direction: column-reverse;         /* головна кнопка зверху */
+    align-items: stretch;                   /* кнопки на всю ширину */
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4C1D95"/>
+      <stop offset="1" stop-color="#6D28D9"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#g)"/>
+  <g fill="none" stroke="#C4B5FD" stroke-width="2" opacity="0.5">
+    <circle cx="560" cy="60" r="90"/>
+    <circle cx="560" cy="60" r="130"/>
+    <path d="M0 300 Q160 240 320 300 T640 300"/>
+  </g>
+  <g font-family="Inter, Segoe UI, Arial, sans-serif" fill="#FFFFFF">
+    <text x="40" y="96" font-size="22" font-weight="400">16–17 квітня 2027 · Івано-Франківськ</text>
+    <text x="40" y="160" font-size="52" font-weight="700">UKD IT Conf</text>
+    <text x="40" y="206" font-size="26" font-weight="400">Frontend · Backend · QA · UI/UX · DevOps</text>
+  </g>
+  <g transform="translate(40 244)" fill="#FFFFFF">
+    <rect width="150" height="48" rx="24" fill="#FFFFFF"/>
+    <text x="75" y="31" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#4C1D95" text-anchor="middle">&lt;/&gt; 2027</text>
+  </g>
+</svg>

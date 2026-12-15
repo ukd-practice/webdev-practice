@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TeamBoard — планувальник командних проєктів</title>
+  <meta name="description" content="Промо-сторінка SaaS-сервісу TeamBoard для планування студентських командних проєктів">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <a class="logo" href="#" aria-label="TeamBoard — на головну">
+        <svg class="logo__icon" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+          <rect x="2" y="2" width="28" height="28" rx="8" fill="currentColor"/>
+          <path d="M9 10h4v12H9zM15 10h4v8h-4zM21 10h3v5h-3z" fill="#fff"/>
+        </svg>
+        <span>TeamBoard</span>
+      </a>
+      <nav class="nav" aria-label="Основна навігація">
+        <a href="#features">Можливості</a>
+        <a href="#video">Демо</a>
+        <a href="#pricing">Тарифи</a>
+        <a href="#reviews">Відгуки</a>
+      </nav>
+      <div class="header__actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Увімкнути темну тему" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg>
+        </button>
+        <button type="button" class="btn btn--small" id="share-open">Поділитися</button>
+      </div>
+    </header>
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__text">
+        <h1 id="hero-title">Плануйте командний проєкт без хаосу в чатах</h1>
+        <p>Розподіляйте завдання, ставте дедлайни та бачте прогрес усієї команди на одній дошці.</p>
+        <a class="btn btn--pulse" href="#pricing">Спробувати безкоштовно</a>
+      </div>
+      <picture class="hero__media">
+        <source type="image/webp" srcset="media/hero-800.webp 800w, media/hero-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 50vw">
+        <img src="media/hero-800.jpg" width="800" height="500" loading="lazy"
+             alt="Канбан-дошка TeamBoard з колонками «Зробити», «В процесі», «Готово»">
+      </picture>
+    </section>
+
+    <aside class="sidebar" aria-label="Коротко про сервіс">
+      <h2>Чому TeamBoard</h2>
+      <ul>
+        <li><strong>3 хв</strong> на створення проєкту</li>
+        <li><strong>до 10</strong> учасників безкоштовно</li>
+        <li><strong>24/7</strong> доступ з телефона</li>
+      </ul>
+    </aside>
+
+    <main class="main">
+      <section id="features" class="features" aria-labelledby="features-title">
+        <h2 id="features-title">Можливості</h2>
+        <div class="features__grid">
+          <article class="card">
+            <svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><path d="M4 5h16v2H4zm0 6h10v2H4zm0 6h16v2H4z" fill="currentColor"/></svg>
+            <h3>Канбан-дошка</h3>
+            <p>Колонки «Зробити — В процесі — Готово» та перетягування карток.</p>
+          </article>
+          <article class="card">
+            <svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><path d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zm-2 8h14v10H5z" fill="currentColor"/></svg>
+            <h3>Дедлайни</h3>
+            <p>Календар здачі етапів і нагадування за добу до терміну.</p>
+          </article>
+          <article class="card">
+            <svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-7 8a7 7 0 0 1 14 0z" fill="currentColor"/></svg>
+            <h3>Ролі в команді</h3>
+            <p>Тімлід, дизайнер, розробник — кожен бачить свої завдання.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="video" class="video" aria-labelledby="video-title">
+        <h2 id="video-title">Демо за 8 секунд</h2>
+        <video controls preload="metadata" poster="media/promo-poster.jpg" width="960" height="540">
+          <source src="media/promo.webm" type="video/webm">
+          <source src="media/promo.mp4" type="video/mp4">
+          Ваш браузер не підтримує відео. <a href="media/promo.mp4">Завантажити відео</a>.
+        </video>
+        <div class="video__bar">
+          <button type="button" class="like" id="like-btn" aria-pressed="false" aria-label="Подобається">
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 21s-7-4.4-9.3-9A5.3 5.3 0 0 1 12 6a5.3 5.3 0 0 1 9.3 6c-2.3 4.6-9.3 9-9.3 9z"/></svg>
+            <output id="like-count" aria-live="polite">12</output>
+          </button>
+          <p class="hint">Пробіл — пауза / відтворення відео</p>
+        </div>
+      </section>
+
+      <section id="pricing" class="pricing" aria-labelledby="pricing-title">
+        <h2 id="pricing-title">Тарифи</h2>
+        <div class="pricing__grid">
+          <article class="plan">
+            <h3>Student</h3>
+            <p class="plan__price">0 ₴</p>
+            <ul><li>1 проєкт</li><li>до 10 учасників</li><li>канбан-дошка</li></ul>
+            <a class="btn btn--outline" href="#pricing">Обрати</a>
+          </article>
+          <article class="plan plan--accent">
+            <h3>Team</h3>
+            <span class="badge">Популярний</span>
+            <p class="plan__price">99 ₴<span>/міс</span></p>
+            <ul><li>10 проєктів</li><li>до 30 учасників</li><li>календар і нагадування</li></ul>
+            <a class="btn" href="#pricing">Обрати</a>
+          </article>
+          <article class="plan">
+            <h3>University</h3>
+            <p class="plan__price">за запитом</p>
+            <ul><li>без обмежень</li><li>інтеграція з Moodle</li><li>підтримка 24/7</li></ul>
+            <a class="btn btn--outline" href="#pricing">Зв'язатися</a>
+          </article>
+        </div>
+
+        <table class="compare">
+          <caption>Порівняння тарифів</caption>
+          <thead>
+            <tr><th scope="col">Функція</th><th scope="col">Student</th><th scope="col">Team</th><th scope="col">University</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Проєктів</th><td>1</td><td>10</td><td>∞</td></tr>
+            <tr><th scope="row">Учасників</th><td>10</td><td>30</td><td>∞</td></tr>
+            <tr><th scope="row">Канбан-дошка, дедлайни, ролі</th><td colspan="3">є в усіх тарифах</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="reviews" class="reviews" aria-labelledby="reviews-title">
+        <h2 id="reviews-title">Відгуки <span class="badge" id="reviews-count">2</span></h2>
+        <div class="field search">
+          <label for="reviews-search">Пошук у відгуках</label>
+          <input id="reviews-search" type="search" placeholder="Наприклад: дедлайн" autocomplete="off">
+        </div>
+        <ul class="reviews__list" id="reviews-list"></ul>
+        <p class="reviews__empty" id="reviews-empty">Нічого не знайдено.</p>
+        <form class="review-form" id="review-form" novalidate>
+          <h3>Залишити відгук</h3>
+          <div class="field">
+            <label for="review-name">Ім'я</label>
+            <input id="review-name" name="name" type="text" required minlength="2" maxlength="40" autocomplete="given-name">
+            <p class="field__error" id="review-name-error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="review-text">Відгук</label>
+            <textarea id="review-text" name="text" required minlength="10" maxlength="300" rows="3"></textarea>
+            <p class="field__hint"><output id="review-text-counter">0</output>/300</p>
+            <p class="field__error" id="review-text-error" aria-live="polite"></p>
+          </div>
+          <button type="submit" class="btn">Надіслати</button>
+        </form>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>© 2026 TeamBoard. Навчальний проєкт, практичні роботи №3, 3.1, 4, 4.1.</p>
+    </footer>
+  </div>
+
+  <div class="modal" id="share-modal" role="dialog" aria-modal="true" aria-labelledby="share-title">
+    <div class="modal__box">
+      <h2 id="share-title">Поділитися TeamBoard</h2>
+      <p>Скопіюйте посилання та надішліть команді:</p>
+      <input type="text" id="share-url" readonly aria-label="Посилання на сторінку">
+      <div class="modal__actions">
+        <button type="button" class="btn" id="share-copy">Копіювати</button>
+        <button type="button" class="btn btn--outline" id="share-close">Закрити</button>
+      </div>
+    </div>
+  </div>
+
+  <button type="button" class="to-top" id="to-top" aria-label="Нагору">↑</button>
+</body>
+</html>

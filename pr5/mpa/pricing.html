@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Тарифи — TeamBoard (MPA)</title>
+  <meta name="description" content="Багатосторінкова (MPA) версія TeamBoard для порівняння з SPA: сторінка «Тарифи»">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="mpa.css">
+  <script src="mpa.js" defer></script>
+</head>
+<body>
+  <header class="bar">
+    <strong>TeamBoard · MPA</strong>
+    <nav aria-label="Навігація MPA-версії">
+      <a href="index.html">Огляд</a>
+      <a href="pricing.html" aria-current="page">Тарифи</a>
+      <a href="reviews.html">Відгуки</a>
+    </nav>
+    <p class="timer">Сесія <span id="session-time">00:00</span></p>
+  </header>
+  <main>
+    <h1>Тарифи</h1>
+    <p>Student — 0 ₴, Team — 99 ₴/міс, University — за запитом.</p>
+    <p>Кожне посилання вище — окремий HTML-файл. Під час переходу браузер робить новий запит GET,
+      завантажує документ заново, і таймер сесії починає відлік з 00:00.</p>
+    <p><a href="../index.html">← Повернутися до SPA-версії</a></p>
+  </main>
+</body>
+</html>

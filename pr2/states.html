@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UI Kit форми — стани полів (ПР 2)</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .kit { max-width: 1100px; margin: 0 auto; padding: 24px; display: flex; flex-direction: column; gap: 28px; }
+    .kit__row { display: flex; flex-wrap: wrap; gap: 24px; }
+    .kit__cell { flex: 1 1 240px; display: flex; flex-direction: column; gap: 8px; }
+    .kit__tag { margin: 0; font: 600 13px/1.4 var(--font); color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+    .kit h1 { margin: 0; font-size: 26px; }
+    .kit h2 { margin: 0; font-size: 18px; }
+    .mobile { display: flex; gap: 24px; flex-wrap: wrap; }
+    .mobile iframe { width: 375px; height: 2330px; border: 1px solid #CBD5E1; border-radius: 12px; background: #fff; }
+  </style>
+</head>
+<body>
+  <main class="kit">
+    <h1>UI Kit форми: стани компонента «Field»</h1>
+    <p>Сторінка для скріншотів. Стани Focus / Error / Valid увімкнено класами <code>.is-focus</code>, <code>.is-error</code>, <code>.is-valid</code> — вони стоять у тих самих CSS-правилах, що й <code>:focus-visible</code>, <code>:user-invalid</code>, <code>:valid</code>.</p>
+
+    <h2>Текстове поле</h2>
+    <div class="kit__row">
+      <div class="kit__cell">
+        <p class="kit__tag">Default</p>
+        <div class="field">
+          <label class="field__label" for="k1">Email <span class="req" aria-hidden="true">*</span></label>
+          <input class="field__input" id="k1" type="email" placeholder="name@example.com">
+          <p class="field__hint">На цю адресу прийде квиток.</p>
+          <p class="field__error">Вкажіть коректний email, наприклад name@example.com.</p>
+        </div>
+      </div>
+      <div class="kit__cell">
+        <p class="kit__tag">Focus</p>
+        <div class="field">
+          <label class="field__label" for="k2">Email <span class="req" aria-hidden="true">*</span></label>
+          <input class="field__input is-focus" id="k2" type="email" placeholder="name@example.com" value="olena@">
+          <p class="field__hint">На цю адресу прийде квиток.</p>
+          <p class="field__error">Вкажіть коректний email, наприклад name@example.com.</p>
+        </div>
+      </div>
+      <div class="kit__cell">
+        <p class="kit__tag">Error</p>
+        <div class="field is-error">
+          <label class="field__label" for="k3">Email <span class="req" aria-hidden="true">*</span></label>
+          <input class="field__input is-error" id="k3" type="text" placeholder="name@example.com" value="olena@">
+          <p class="field__hint">На цю адресу прийде квиток.</p>
+          <p class="field__error">Вкажіть коректний email, наприклад name@example.com.</p>
+        </div>
+      </div>
+      <div class="kit__cell">
+        <p class="kit__tag">Valid</p>
+        <div class="field">
+          <label class="field__label" for="k4">Email <span class="req" aria-hidden="true">*</span></label>
+          <input class="field__input is-valid" id="k4" type="email" placeholder="name@example.com" value="olena@example.com">
+          <p class="field__hint">На цю адресу прийде квиток.</p>
+          <p class="field__error">Вкажіть коректний email, наприклад name@example.com.</p>
+        </div>
+      </div>
+    </div>
+
+    <h2>Список та кнопки</h2>
+    <div class="kit__row">
+      <div class="kit__cell">
+        <p class="kit__tag">Select — Error (не обрано)</p>
+        <div class="field is-error">
+          <label class="field__label" for="k5">Секція <span class="req" aria-hidden="true">*</span></label>
+          <select class="field__input is-error" id="k5"><option value="">Оберіть секцію…</option></select>
+          <p class="field__hint">Можна обрати одну секцію на день.</p>
+          <p class="field__error">Оберіть секцію зі списку.</p>
+        </div>
+      </div>
+      <div class="kit__cell">
+        <p class="kit__tag">Кнопки: Default / Hover / Focus</p>
+        <div class="form__actions" style="justify-content:flex-start;flex-wrap:wrap">
+          <button class="btn btn--primary" type="button">Зареєструватися</button>
+          <button class="btn btn--primary is-hover" type="button">Зареєструватися</button>
+          <button class="btn btn--primary is-focus" type="button">Зареєструватися</button>
+          <button class="btn btn--ghost" type="button">Очистити</button>
+        </div>
+      </div>
+    </div>
+
+    <h2>Мобільна ширина 375px (сторінка index.html у фреймі)</h2>
+    <div class="mobile">
+      <iframe src="index.html" title="Форма на ширині 375 пікселів"></iframe>
+    </div>
+  </main>
+</body>
+</html>
